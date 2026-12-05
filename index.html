@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudioFlow Pro | Gestão Inteligente para Estética & Clínicas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Barra Lateral -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-icon"><i data-lucide="sparkles"></i></div>
+          <div>
+            <h1>StudioFlow Pro</h1>
+            <span>ESTÉTICA & CLÍNICAS</span>
+          </div>
+        </div>
+
+        <nav class="nav-menu">
+          <a href="#topo" class="nav-item active"><i data-lucide="layout-dashboard"></i> Painel Geral</a>
+          <a href="#sec-agenda" class="nav-item"><i data-lucide="calendar-plus"></i> Novo Agendamento</a>
+          <a href="#sec-lista" class="nav-item"><i data-lucide="users"></i> Agenda & Prontuários</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-actions">
+          <button type="button" class="btn-side" onclick="carregarExemplos()">
+            <i data-lucide="wand-2"></i> Carregar Dados Demo
+          </button>
+          <button type="button" class="btn-side" onclick="exportarCSV()">
+            <i data-lucide="file-spreadsheet"></i> Exportar Caixa (CSV)
+          </button>
+          <button type="button" class="btn-side" onclick="window.print()">
+            <i data-lucide="printer"></i> Imprimir Agenda
+          </button>
+        </div>
+
+        <div class="cloud-status">
+          <span class="pulse-dot online"></span>
+          <span>Armazenamento Ativo</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content" id="topo">
+      <header class="top-header">
+        <div>
+          <h2>Gestão da Clínica & Estúdio</h2>
+          <p class="subtitle">Agendamentos, fichas de anamnese, pacotes e confirmação rápida via WhatsApp</p>
+        </div>
+        <div class="date-badge" id="currentDate"></div>
+      </header>
+
+      <!-- Cards de KPIs -->
+      <section class="kpi-grid">
+        <div class="kpi-card highlight">
+          <div class="kpi-header">
+            <span>Faturamento Realizado</span>
+            <div class="icon-box rose"><i data-lucide="badge-dollar-sign"></i></div>
+          </div>
+          <h3 id="kpiFaturado">R$ 0,00</h3>
+          <span class="kpi-foot" id="kpiConcluidos">0 atendimentos concluídos</span>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span>Previsão na Agenda</span>
+            <div class="icon-box purple"><i data-lucide="calendar-clock"></i></div>
+          </div>
+          <h3 id="kpiPrevisto">R$ 0,00</h3>
+          <span class="kpi-foot" id="kpiAgendados">0 horários confirmados</span>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span>Ticket Médio</span>
+            <div class="icon-box emerald"><i data-lucide="trending-up"></i></div>
+          </div>
+          <h3 id="kpiTicket">R$ 0,00</h3>
+          <span class="kpi-foot">Média por procedimento</span>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span>Base de Clientes</span>
+            <div class="icon-box amber"><i data-lucide="heart-handshake"></i></div>
+          </div>
+          <h3 id="kpiClientes">0</h3>
+          <span class="kpi-foot">Clientes atendidos</span>
+        </div>
+      </section>
+
+      <!-- Área de Trabalho -->
+      <section class="workspace-grid">
+        <!-- Formulário de Agendamento & Ficha -->
+        <div class="panel form-panel" id="sec-agenda">
+          <div class="panel-header flex-between">
+            <div>
+              <h3 id="formTitulo">Novo Atendimento</h3>
+              <p id="formSubtitulo">Agende sessões e registre notas da ficha técnica</p>
+            </div>
+            <button type="button" class="btn-ghost" onclick="limparFormulario()">
+              <i data-lucide="eraser"></i> Limpar
+            </button>
+          </div>
+
+          <form id="studioForm">
+            <div class="input-group">
+              <label>Nome da Cliente *</label>
+              <input type="text" id="cliente" placeholder="Ex: Mariana Oliveira" required>
+            </div>
+
+            <div class="row-2">
+              <div class="input-group">
+                <label>WhatsApp (com DDD) *</label>
+                <input type="tel" id="whatsapp" placeholder="Ex: 12991234567" required>
+              </div>
+
+              <div class="input-group">
+                <label>Status *</label>
+                <select id="status" required>
+                  <option value="agendado">Agendado</option>
+                  <option value="concluido">Concluído / Pago</option>
+                  <option value="pendente">Aguardando Retorno</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label>Procedimento / Protocolo *</label>
+              <input type="text" id="procedimento" list="listaProcedimentos" placeholder="Ex: Limpeza de Pele Profunda" required>
+              <datalist id="listaProcedimentos">
+                <option value="Limpeza de Pele Profunda">
+                <option value="Drenagem Linfática Corporal">
+                <option value="Peeling Químico Renovador">
+                <option value="Microagulhamento Facial">
+                <option value="Design de Sobrancelhas + Henna">
+                <option value="Massagem Modeladora (Pacote)">
+              </datalist>
+            </div>
+
+            <div class="row-2">
+              <div class="input-group">
+                <label>Valor (R$) *</label>
+                <input type="number" id="valor" step="0.01" min="0" placeholder="150,00" required>
+              </div>
+
+              <div class="input-group">
+                <label>Sessão / Pacote</label>
+                <input type="text" id="sessao" placeholder="Ex: Sessão 1/5 ou Avulsa">
+              </div>
+            </div>
+
+            <div class="row-2">
+              <div class="input-group">
+                <label>Data *</label>
+                <input type="date" id="dataAtend" required>
+              </div>
+
+              <div class="input-group">
+                <label>Horário *</label>
+                <input type="time" id="horaAtend" value="14:00" required>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label>Anamnese / Observações Técnicas</label>
+              <input type="text" id="anamnese" placeholder="Ex: Pele sensível, evitar ácidos, usar FPS 50...">
+            </div>
+
+            <button type="submit" class="btn-primary" id="btnSalvar">
+              <i data-lucide="calendar-check"></i> Salvar na Agenda
+            </button>
+
+            <button type="button" class="btn-cancel" id="btnCancelarEdicao" style="display: none;">
+              <i data-lucide="x"></i> Cancelar Edição
+            </button>
+          </form>
+        </div>
+
+        <!-- Tabela de Agenda & Clientes -->
+        <div class="panel table-panel" id="sec-lista">
+          <div class="panel-header">
+            <div class="flex-between">
+              <div>
+                <h3>Agenda & Histórico de Atendimentos</h3>
+                <p>Confirme horários no WhatsApp com 1 clique ou conclua o atendimento</p>
+              </div>
+              <div class="filters-bar">
+                <select id="filtroStatus" class="filter-select">
+                  <option value="todos">Todos os Status</option>
+                  <option value="agendado">Agendados</option>
+                  <option value="concluido">Concluídos</option>
+                  <option value="pendente">Aguardando Retorno</option>
+                </select>
+                <input type="text" id="buscaInput" class="search-input" placeholder="Buscar cliente ou procedimento...">
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data / Hora</th>
+                  <th>Cliente & Anamnese</th>
+                  <th>Procedimento</th>
+                  <th>Status</th>
+                  <th>Valor</th>
+                  <th>Ações Rápidas</th>
+                </tr>
+              </thead>
+              <tbody id="tabelaCorpo"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Inteligente com Desfazer -->
+  <div id="toast" class="toast">
+    <span id="toastMsg">Salvo com sucesso!</span>
+    <button id="toastUndoBtn" class="toast-undo" style="display: none;">Desfazer</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
